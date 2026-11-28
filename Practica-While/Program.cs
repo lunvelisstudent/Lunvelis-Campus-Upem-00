@@ -4,86 +4,45 @@ class Program
 {
     static void Main()
     {
-        // ===== Parte 1: Validación de la entrada =====
         const int IntentosMaximos = 3;
-        int intentos = 0;
-        int numero = 0;
-        bool valido = false;
+        int intentos = 0, numero = 0;
 
-        Console.WriteLine("=== Analizador de dígitos ===");
-
-        while (!valido && intentos < IntentosMaximos)
+        while (numero <= 0 && intentos < IntentosMaximos)
         {
             Console.Write("Ingresa un número entero mayor que 0: ");
-            string entrada = Console.ReadLine();
-
-            if (!int.TryParse(entrada, out numero))
-            {
-                intentos++;
-                Console.WriteLine("Entrada inválida. Te quedan " + (IntentosMaximos - intentos) + " intentos.");
-            }
+            if (!int.TryParse(Console.ReadLine(), out numero))
+                Console.WriteLine("Entrada inválida. Te quedan " + (IntentosMaximos - ++intentos) + " intentos.");
             else if (numero <= 0)
-            {
-                intentos++;
-                Console.WriteLine("El número debe ser mayor que 0. Te quedan " + (IntentosMaximos - intentos) + " intentos.");
-            }
-            else
-            {
-                valido = true;
-            }
+                Console.WriteLine("El número debe ser mayor que 0. Te quedan " + (IntentosMaximos - ++intentos) + " intentos.");
         }
 
-        if (!valido)
+        if (numero <= 0)
         {
             Console.WriteLine("Se agotaron los intentos. Fin del programa.");
             return;
         }
 
-        // ===== Parte 2: Análisis de dígitos =====
-        int original = numero; // copia, porque el ciclo modifica "numero"
-
-        int cantidad = 0;
-        int suma = 0;
-        int mayor = 0;
-        int pares = 0;
-        int impares = 0;
+        int original = numero, cantidad = 0, suma = 0, mayor = 0, pares = 0, impares = 0;
         long invertido = 0;
 
         while (numero > 0)
         {
-            int digito = numero % 10;   // último dígito
-
+            int d = numero % 10;
             cantidad++;
-            suma += digito;
-
-            if (digito > mayor)
-                mayor = digito;
-
-            if (digito % 2 == 0)
-                pares++;
-            else
-                impares++;
-
-            invertido = invertido * 10 + digito;
-
-            numero = numero / 10;       // quitar el último dígito
+            suma += d;
+            if (d > mayor) mayor = d;
+            if (d % 2 == 0) pares++; else impares++;
+            invertido = invertido * 10 + d;
+            numero /= 10;
         }
 
-        // ===== Parte 3: Resultado =====
-        bool esPalindromo = (original == invertido);
-
-        Console.WriteLine();
-        Console.WriteLine("Número analizado: " + original);
+        Console.WriteLine("\nNúmero analizado: " + original);
         Console.WriteLine("Cantidad de dígitos: " + cantidad);
         Console.WriteLine("Suma de dígitos: " + suma);
         Console.WriteLine("Dígito mayor: " + mayor);
         Console.WriteLine("Dígitos pares: " + pares);
         Console.WriteLine("Dígitos impares: " + impares);
         Console.WriteLine("Número invertido: " + invertido);
-
-        if (esPalindromo)
-            Console.WriteLine("¿Es palíndromo?: Sí");
-        else
-            Console.WriteLine("¿Es palíndromo?: No");
+        Console.WriteLine("¿Es palíndromo?: " + (original == invertido ? "Sí" : "No"));
     }
 }
